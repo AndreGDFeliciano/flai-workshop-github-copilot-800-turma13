@@ -26,7 +26,9 @@ SECRET_KEY = 'django-insecure-vazzw8^oa88c9hkp*j-5^9nce((v88ahtb763ag%1e$@n$n5%n
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+if os.environ.get('CODESPACE_NAME'):
+    ALLOWED_HOSTS.append(f"{os.environ.get('CODESPACE_NAME')}-8000.app.github.dev")
 
 
 # Application definition
